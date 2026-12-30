@@ -124,3 +124,11 @@ figure img { width: 100%; display: block; }
   #panel { max-height: 100%; font-size: 18px; gap: 4px; } .accion { display: flex; justify-content: space-between; align-items: center; } .teclas { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { #f-cara canvas, #f-logros .si { animation: none; } #paso.va { animation-timing-function: step-end; } }
+
+/* La insignia de Netlify ocupa la esquina inferior derecha: los botones quedan por encima */
+body:has(#nl-badge-frame) #final { padding-bottom: 90px; }
+@media (orientation: portrait), (min-height: 561px) {
+  body:has(#nl-badge-frame) #acciones { align-self: start; margin-top: 8px; }
+  body:has(#nl-badge-frame) #acciones [data-b=B] { margin-top: 12px; }
+  body:has(#nl-badge-frame) #acciones [data-b=A] { margin-bottom: 12px; }
+}
