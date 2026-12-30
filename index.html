@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Turno Seguro 3D</title>
+  <meta name="claude:search" content="Juego retro en primera persona, pixelado, sobre seguridad en la cocina. El jugador recorre 5 estaciones, cumple misiones contra reloj, encuentra elementos de protección y escapa de monstruos que lo persiguen y representan peligros como caídas, cortes, quemaduras y contaminación cruzada. Los vence con el combo de botones de la acción segura. En español, para celular y teclado. Parecido a Doom, capacitación SST.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9b4b1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="consola">
+    <div id="pantalla">
+      <canvas id="vista" aria-label="Vista en primera persona de la cocina"></canvas>
+      <div id="mision" hidden></div>
+      <div id="aviso" role="status"></div>
+      <div id="paso" aria-hidden="true"></div>
+      <button id="sonido" type="button">Sonido: sí</button>
+
+      <section id="titulo">
+        <h1>Turno <br>Seguro 3D</h1>
+        <p><strong>Cumple tu misión antes de que se acabe el tiempo.</strong> Los peligros harán todo por impedirlo. Trata de escapar, pero si te encuentran, ¡véncelos!</p>
+        <button id="continuar" type="button" hidden>Continuar turno</button>
+        <button id="empezar" type="button">Empezar turno</button>
+      </section>
+
+      <section id="panel" hidden aria-live="polite"></section>
+    </div>
+
+    <div id="barra">
+      <div><b id="b-salud">100%</b><span>Seguridad</span></div>
+      <div><b id="b-peligros">0/2</b><span>Peligros</span></div>
+      <canvas id="cara" width="32" height="32" aria-hidden="true"></canvas>
+      <div><b id="b-puntos">0</b><span>Puntos</span></div>
+      <div><b id="b-epp">No</b><span>EPP</span></div>
+    </div>
+
+    <div id="cruceta" role="group" aria-label="Cruceta: mover y girar">
+      <i data-b="U"></i><i data-b="L"></i><i data-b="R"></i><i data-b="D"></i>
+    </div>
+    <div id="acciones">
+      <button type="button" data-b="B" aria-label="Botón B, correr">B</button>
+      <button type="button" data-b="A" aria-label="Botón A, golpear o continuar">A</button>
+    </div>
+  </main>
+
+  <main id="final" hidden>
+    <header>
+      <canvas id="f-confeti" aria-hidden="true"></canvas>
+      <div id="f-cara" aria-hidden="true"></div>
+      <h1 tabindex="-1" id="f-titulo">¡Lo lograste!</h1>
+      <p id="f-texto"></p>
+      <p id="f-marcador"><b id="f-puntos">0</b> puntos</p>
+      <p id="f-rango"></p>
+      <p id="f-record"></p>
+    </header>
+    <div id="f-cifras"></div>
+    <h2>Logros <span id="f-cuenta"></span></h2>
+    <ul id="f-logros"></ul>
+    <h2>Tu certificado</h2>
+    <form id="cert-form">
+      <label for="cert-nombre">Nombre y apellido</label>
+      <input id="cert-nombre" type="text" autocomplete="name" maxlength="48" required>
+      <button>Crear certificado</button>
+    </form>
+    <figure id="cert-salida" hidden>
+      <img id="cert-img" alt="">
+      <figcaption>Mantén presionada la imagen para guardarla. En computador, clic derecho y «Guardar imagen».</figcaption>
+    </figure>
+    <h2>Reglas de Oro de tu turno</h2>
+    <ul id="f-reglas"></ul>
+    <button id="repetir" type="button">Jugar otra vez</button>
+  </main>
+
+  <script src="scenarios.js"></script>
+  <script src="sprites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
